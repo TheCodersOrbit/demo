@@ -1,0 +1,303 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "704e13e9-3861-4d6f-a760-99d49fb9126c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 1. Recursive Function to Check if All Digits Are Perfect Squares (0, 1, 4, 9)\n",
+    "def all_digits_square(n):\n",
+    "    if n == 0:\n",
+    "        return True\n",
+    "    digit = n % 10\n",
+    "    if digit not in (0, 1, 4, 9):\n",
+    "        return False\n",
+    "    return all_digits_square(n // 10)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "292cbb9c-d10e-4a0c-a751-cc7c43bca042",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 3 From a list of words, find all that read the same when reversed and are also valid in reverse.\n",
+    "\n",
+    "def find_valid_palindromes(words):\n",
+    "    result = []\n",
+    "    for word in words:\n",
+    "        if word == word[::-1] and word in words:\n",
+    "            result.append(word)\n",
+    "    return result\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "5fada747-722e-4edc-bcc8-e2db1c11f8d2",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter your password:  awez_-awez\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Password is invalid.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 4  password \n",
+    "password = input(\"Enter your password: \")\n",
+    "\n",
+    "# Check each condition using if-else\n",
+    "if len(password) < 8:\n",
+    "    print(\"Password is invalid.\")\n",
+    "elif not any(c.isupper() for c in password):\n",
+    "    print(\"Password is invalid.\")\n",
+    "elif not any(c.islower() for c in password):\n",
+    "    print(\"Password is invalid.\")\n",
+    "elif not any(c.isdigit() for c in password):\n",
+    "    print(\"Password is invalid.\")\n",
+    "else:\n",
+    "    print(\"Password is valid.\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "76976ea9-09ac-454b-b926-63f50426cd99",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter the first string:  awea\n",
+      "Enter the second string:  awes\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "The strings are not anagrams.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 5.Write a Python program that takes two strings as input and checks if they're anagrams (i.e., the strings contain the same characters, but in a different order). If the strings are anagrams, the program should print \"The strings are anagrams.\" Otherwise, it should print \"The strings are not anagrams.\"\n",
+    "str1 = input(\"Enter the first string: \")\n",
+    "str2 = input(\"Enter the second string: \")\n",
+    "str1_clean = str1.replace(\" \", \"\").lower()\n",
+    "str2_clean = str2.replace(\" \", \"\").lower()\n",
+    "if sorted(str1_clean) == sorted(str2_clean):\n",
+    "    print(\"The strings are anagrams.\")\n",
+    "else:\n",
+    "    print(\"The strings are not anagrams.\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "e6627a9d-3d62-4521-9f8c-79e8d92287dc",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter the first string:  aws\n",
+      "Enter the second string:  2WWD\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "The strings are not rotations of each other.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 6.Write a program to Check if two strings are rotations of each other.\n",
+    "# Take two strings as input\n",
+    "str1 = input(\"Enter the first string: \")\n",
+    "str2 = input(\"Enter the second string: \")\n",
+    "if len(str1) == len(str2) and str2 in (str1 + str1):\n",
+    "    print(\"The strings are rotations of each other.\")\n",
+    "else:\n",
+    "    print(\"The strings are not rotations of each other.\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "a00120c1-6597-4b2d-9e6c-ec1fa4ee92f7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[5, 6, 13, 26]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 8.Write a python function to Evaluate a Polynomial at Given x Values, Evaluate f(x) = 3x² - 2x + 5 for each x in the list.\n",
+    "def evaluate_polynomial(x_values):\n",
+    "    return [3 * x**2 - 2 * x + 5 for x in x_values]\n",
+    "x_list = [0, 1, 2, 3]\n",
+    "results = evaluate_polynomial(x_list)\n",
+    "print(results) \n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "a4709eb4-3e15-463f-bd4c-53f370c65145",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "82.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "    # 9.Write a python function to Calculate Weighted Average, Weighted average = Σ(value × weight) / Σ(weights)\n",
+    "def weighted_average(values, weights):\n",
+    "    total_weighted_values = sum(v * w for v, w in zip(values, weights))\n",
+    "    total_weights = sum(weights)\n",
+    "    if total_weights == 0:\n",
+    "        return 0 \n",
+    "    return total_weighted_values / total_weights\n",
+    "values = [80, 90, 70]\n",
+    "weights = [0.2, 0.5, 0.3]\n",
+    "result = weighted_average(values, weights)\n",
+    "print(result) \n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "f4eaaec7-52d1-4730-b2f5-a66495568171",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[1, 3, 6, 10]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 10.Write a python function to find Running Sum (Cumulative Sum) for a list of numbers\n",
+    "def running_sum(nums):\n",
+    "    result = []\n",
+    "    total = 0\n",
+    "    for num in nums:\n",
+    "        total += num\n",
+    "        result.append(total)\n",
+    "    return result\n",
+    "numbers = [1, 2, 3, 4]\n",
+    "print(running_sum(numbers))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "148f4354-354c-471e-aeb1-d1543d5164b6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[4, 6, 14]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 12.Write a python program to Filter numbers whose square ends with digit 6\n",
+    "\n",
+    "def filter_square_ends_with_6(numbers):\n",
+    "    return [num for num in numbers if (num * num) % 10 == 6]\n",
+    "\n",
+    "nums = [2, 4, 6, 8, 12, 14]\n",
+    "filtered = filter_square_ends_with_6(nums)\n",
+    "print(filtered)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "73a190fb-ba90-4c8d-8567-a2dce62c6f22",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "720\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 13.Write a python program to Find the number formed by multiplying digits of all numbers.\n",
+    "def multiply_all_digits(numbers):\n",
+    "    product = 1\n",
+    "    for num in numbers:\n",
+    "        for d in str(num):\n",
+    "            product *= int(d)\n",
+    "    return product\n",
+    "\n",
+    "# Example\n",
+    "print(multiply_all_digits([12, 34, 56]))  # Output: 720\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b492f656-d1da-40d7-9fbf-cc350530a62a",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python [conda env:base] *",
+   "language": "python",
+   "name": "conda-base-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.4"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
